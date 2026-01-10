@@ -2,25 +2,18 @@
 
 import { useState } from "react";
 
-type Props = {
-  onPredict: (algorithm: string) => void;
-};
-
-export default function AlgorithmPredictor({ onPredict }: Props) {
-  const [problem, setProblem] = useState("");
+export default function AlgorithmPredictor({ onPredict }: { onPredict: (algo: string) => void }) {
+  const [text, setText] = useState("");
   const [loading, setLoading] = useState(false);
 
-  const predictAlgorithm = async () => {
-    if (!problem.trim()) return;
-
+  const predict = async () => {
+    if (!text.trim()) return;
     setLoading(true);
 
     const res = await fetch("/api/predict", {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({ text: problem }),
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ text }),
     });
 
     const data = await res.json();
@@ -29,18 +22,18 @@ export default function AlgorithmPredictor({ onPredict }: Props) {
   };
 
   return (
-    <div className="p-4 border rounded-md space-y-3">
+    <div className="p-3 border rounded space-y-3">
       <textarea
-        className="w-full p-3 border rounded-md"
-        rows={5}
-        placeholder="Enter DSA problem statement..."
-        value={problem}
-        onChange={(e) => setProblem(e.target.value)}
+        className="border rounded p-2 w-full"
+        rows={4}
+        placeholder="Enter DSA problem..."
+        value={text}
+        onChange={e => setText(e.target.value)}
       />
 
       <button
-        onClick={predictAlgorithm}
-        className="px-4 py-2 bg-green-600 text-white rounded-md"
+        onClick={predict}
+        className="bg-blue-600 text-white px-3 py-2 rounded w-full"
       >
         {loading ? "Predicting..." : "Predict Algorithm"}
       </button>
