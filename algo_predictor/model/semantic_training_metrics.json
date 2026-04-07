@@ -1,0 +1,395 @@
+{
+  "dataset_rows": 888,
+  "algorithm_count": 10,
+  "test_size": 0.2,
+  "random_seed": 42,
+  "train_accuracy": 0.9986,
+  "test_accuracy": 0.5225,
+  "accuracy": 0.5225,
+  "train_macro_f1": 0.9992,
+  "macro_f1": 0.5214,
+  "weighted_f1": 0.5069,
+  "cv_accuracy_mean": 0.5203,
+  "cv_accuracy_std": 0.0313,
+  "cv_macro_f1_mean": 0.4455,
+  "cv_macro_f1_std": 0.0862,
+  "overfit_gap_accuracy": 0.4761,
+  "overfit_gap_macro_f1": 0.4778,
+  "generalization_status": "overfitting",
+  "labels": [
+    "Binary Search",
+    "Breadth-First Search",
+    "Depth-First Search",
+    "Dynamic Programming",
+    "Greedy",
+    "Hash Table",
+    "Queue",
+    "Sliding Window",
+    "Stack",
+    "Two Pointers"
+  ],
+  "confusion_matrix": [
+    [
+      6,
+      0,
+      2,
+      6,
+      4,
+      3,
+      0,
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      1,
+      4,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    [
+      0,
+      0,
+      22,
+      2,
+      0,
+      1,
+      0,
+      0,
+      3,
+      0
+    ],
+    [
+      0,
+      0,
+      2,
+      29,
+      10,
+      3,
+      0,
+      0,
+      1,
+      1
+    ],
+    [
+      1,
+      0,
+      1,
+      9,
+      11,
+      2,
+      0,
+      0,
+      1,
+      0
+    ],
+    [
+      1,
+      0,
+      1,
+      7,
+      1,
+      11,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      1,
+      2,
+      0,
+      0,
+      2,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      0,
+      0,
+      7,
+      0
+    ],
+    [
+      1,
+      0,
+      0,
+      6,
+      0,
+      3,
+      0,
+      0,
+      0,
+      2
+    ]
+  ],
+  "top_confusions": [
+    {
+      "actual": "Dynamic Programming",
+      "predicted": "Greedy",
+      "count": 10
+    },
+    {
+      "actual": "Greedy",
+      "predicted": "Dynamic Programming",
+      "count": 9
+    },
+    {
+      "actual": "Hash Table",
+      "predicted": "Dynamic Programming",
+      "count": 7
+    },
+    {
+      "actual": "Binary Search",
+      "predicted": "Dynamic Programming",
+      "count": 6
+    },
+    {
+      "actual": "Two Pointers",
+      "predicted": "Dynamic Programming",
+      "count": 6
+    },
+    {
+      "actual": "Binary Search",
+      "predicted": "Greedy",
+      "count": 4
+    },
+    {
+      "actual": "Breadth-First Search",
+      "predicted": "Dynamic Programming",
+      "count": 4
+    },
+    {
+      "actual": "Binary Search",
+      "predicted": "Hash Table",
+      "count": 3
+    },
+    {
+      "actual": "Depth-First Search",
+      "predicted": "Stack",
+      "count": 3
+    },
+    {
+      "actual": "Dynamic Programming",
+      "predicted": "Hash Table",
+      "count": 3
+    },
+    {
+      "actual": "Two Pointers",
+      "predicted": "Hash Table",
+      "count": 3
+    },
+    {
+      "actual": "Binary Search",
+      "predicted": "Depth-First Search",
+      "count": 2
+    },
+    {
+      "actual": "Depth-First Search",
+      "predicted": "Dynamic Programming",
+      "count": 2
+    },
+    {
+      "actual": "Dynamic Programming",
+      "predicted": "Depth-First Search",
+      "count": 2
+    },
+    {
+      "actual": "Greedy",
+      "predicted": "Hash Table",
+      "count": 2
+    },
+    {
+      "actual": "Sliding Window",
+      "predicted": "Greedy",
+      "count": 2
+    },
+    {
+      "actual": "Binary Search",
+      "predicted": "Sliding Window",
+      "count": 1
+    },
+    {
+      "actual": "Breadth-First Search",
+      "predicted": "Depth-First Search",
+      "count": 1
+    },
+    {
+      "actual": "Breadth-First Search",
+      "predicted": "Two Pointers",
+      "count": 1
+    },
+    {
+      "actual": "Depth-First Search",
+      "predicted": "Hash Table",
+      "count": 1
+    },
+    {
+      "actual": "Dynamic Programming",
+      "predicted": "Stack",
+      "count": 1
+    },
+    {
+      "actual": "Dynamic Programming",
+      "predicted": "Two Pointers",
+      "count": 1
+    },
+    {
+      "actual": "Greedy",
+      "predicted": "Binary Search",
+      "count": 1
+    },
+    {
+      "actual": "Greedy",
+      "predicted": "Depth-First Search",
+      "count": 1
+    },
+    {
+      "actual": "Greedy",
+      "predicted": "Stack",
+      "count": 1
+    },
+    {
+      "actual": "Hash Table",
+      "predicted": "Binary Search",
+      "count": 1
+    },
+    {
+      "actual": "Hash Table",
+      "predicted": "Depth-First Search",
+      "count": 1
+    },
+    {
+      "actual": "Hash Table",
+      "predicted": "Greedy",
+      "count": 1
+    },
+    {
+      "actual": "Sliding Window",
+      "predicted": "Dynamic Programming",
+      "count": 1
+    },
+    {
+      "actual": "Stack",
+      "predicted": "Dynamic Programming",
+      "count": 1
+    },
+    {
+      "actual": "Stack",
+      "predicted": "Greedy",
+      "count": 1
+    },
+    {
+      "actual": "Stack",
+      "predicted": "Hash Table",
+      "count": 1
+    },
+    {
+      "actual": "Two Pointers",
+      "predicted": "Binary Search",
+      "count": 1
+    }
+  ],
+  "classification_report": {
+    "Binary Search": {
+      "precision": 0.6666666666666666,
+      "recall": 0.2727272727272727,
+      "f1-score": 0.3870967741935484,
+      "support": 22.0
+    },
+    "Breadth-First Search": {
+      "precision": 1.0,
+      "recall": 0.14285714285714285,
+      "f1-score": 0.25,
+      "support": 7.0
+    },
+    "Depth-First Search": {
+      "precision": 0.7586206896551724,
+      "recall": 0.7857142857142857,
+      "f1-score": 0.7719298245614035,
+      "support": 28.0
+    },
+    "Dynamic Programming": {
+      "precision": 0.4461538461538462,
+      "recall": 0.6304347826086957,
+      "f1-score": 0.5225225225225225,
+      "support": 46.0
+    },
+    "Greedy": {
+      "precision": 0.3793103448275862,
+      "recall": 0.44,
+      "f1-score": 0.4074074074074074,
+      "support": 25.0
+    },
+    "Hash Table": {
+      "precision": 0.4583333333333333,
+      "recall": 0.5238095238095238,
+      "f1-score": 0.4888888888888889,
+      "support": 21.0
+    },
+    "Queue": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 2.0
+    },
+    "Sliding Window": {
+      "precision": 0.6666666666666666,
+      "recall": 0.4,
+      "f1-score": 0.5,
+      "support": 5.0
+    },
+    "Stack": {
+      "precision": 0.5833333333333334,
+      "recall": 0.7,
+      "f1-score": 0.6363636363636364,
+      "support": 10.0
+    },
+    "Two Pointers": {
+      "precision": 0.5,
+      "recall": 0.16666666666666666,
+      "f1-score": 0.25,
+      "support": 12.0
+    },
+    "accuracy": 0.5224719101123596,
+    "macro avg": {
+      "precision": 0.6459084880636604,
+      "recall": 0.5062209674383588,
+      "f1-score": 0.5214209053937408,
+      "support": 178.0
+    },
+    "weighted avg": {
+      "precision": 0.560143529142948,
+      "recall": 0.5224719101123596,
+      "f1-score": 0.5069195975927058,
+      "support": 178.0
+    }
+  }
+}

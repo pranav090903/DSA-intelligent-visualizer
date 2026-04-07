@@ -1,0 +1,1 @@
+from algo_predictor.settings import SEMANTIC_MODEL_NAME

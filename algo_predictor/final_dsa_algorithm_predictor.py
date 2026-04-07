@@ -1,73 +1,20 @@
-import joblib
-import pandas as pd
-import numpy as np
+import sys
+from pathlib import Path
 
-# =========================
-# LOAD TRAINED ARTIFACTS
-# =========================
-model = joblib.load("model/dsa_algorithm_model.pkl")
-vectorizer = joblib.load("model/tfidf_vectorizer.pkl")
+ROOT_DIR = Path(__file__).resolve().parent.parent
+if str(ROOT_DIR) not in sys.path:
+    sys.path.append(str(ROOT_DIR))
 
-df = pd.read_csv("data/dsa_algorithm_cleaned.csv")
-
-label_to_algo = (
-    df[["label", "algorithm"]]
-    .drop_duplicates()
-    .set_index("label")["algorithm"]
-    .to_dict()
-)
-
-# =========================
-# HARD DSA RULES (EXPERT)
-# =========================
-def hard_override(question: str):
-    q = question.lower()
-
-    if "sorted array" in q or "sorted list" in q:
-        return "Binary Search"
-
-    if "shortest path" in q:
-        return "Breadth-First Search"
-
-    if "cycle" in q and "linked list" in q:
-        return "Two Pointers"
-
-    if "maximum subarray" in q:
-        return "Dynamic Programming"
-
-    if "substring" in q or "subarray" in q:
-        return "Sliding Window"
-
-    return None
+from algo_predictor.inference.semantic_predictor import predict_algorithm
 
 
-# =========================
-# FINAL PREDICTION FUNCTION
-# =========================
-def predict_algorithm(question: str):
-    # Step 1: Hard rule (guaranteed correctness)
-    override = hard_override(question)
-    if override:
-        return override
-
-    # Step 2: ML fallback
-    vec = vectorizer.transform([question.lower()])
-    scores = model.decision_function(vec)[0]
-    label = int(np.argmax(scores))
-
-    return label_to_algo[label]
-
-
-# =========================
-# TEST CASES
-# =========================
 if __name__ == "__main__":
     questions = [
-        "longest substring without repeating characters",
-        "find element in sorted array",
-        "detect cycle in linked list",
-        "shortest path in a graph",
-        "maximum subarray sum"
+        "How do I find a target quickly in a sorted collection?",
+        "What approach is best for longest substring without repeated characters?",
+        "How can I remove the nth node from the end in one pass?",
+        "I need to explore neighbors level by level to find the shortest path in an unweighted graph",
+        "I want the maximum sum of a contiguous subarray",
     ]
 
     for q in questions:
